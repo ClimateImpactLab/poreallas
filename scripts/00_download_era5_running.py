@@ -16,7 +16,8 @@ MONTHS = [
     "08",
     "09",
     "10",
-]  # November run, fetch up to October (10)
+    "11",
+]  # December run, fetch up to November (11)
 DAYS = [
     "01",
     "02",
