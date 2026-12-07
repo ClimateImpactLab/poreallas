@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated notebooks and scripts to use new December, 2026 ECMWF forecast by default. ([@brews](https://github.com/brews), [PR#82](https://github.com/ClimateImpactLab/poreallas/pull/82))
 
 ## [0.9.0] - 2026-11-17
 
