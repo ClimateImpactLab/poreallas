@@ -5,11 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.10.0] - 2026-12-08
 
 ### Changed
 
 - Updated notebooks and scripts to use new December, 2026 ECMWF forecast by default. ([@brews](https://github.com/brews), [PR#82](https://github.com/ClimateImpactLab/poreallas/pull/82))
+
+- Migrate Jupyter notebooks in `scripts/` to Python scripts. ([@ezuetell](https://github.com/ezuetell), [PR#83](https://github.com/ClimateImpactLab/poreallas/pull/83), [PR#84](https://github.com/ClimateImpactLab/poreallas/pull/84))
+
+- Minor update to README.
 
 ## [0.9.0] - 2026-11-17
 
@@ -121,7 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial running prototype.
 
-[Unreleased]: https://github.com/climateimpactlab/poreallas/compare/v0.9.0...HEAD
+[0.10.0]: https://github.com/climateimpactlab/poreallas/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/climateimpactlab/poreallas/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/climateimpactlab/poreallas/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/climateimpactlab/poreallas/compare/v0.6.0...v0.7.0
