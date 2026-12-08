@@ -10,7 +10,7 @@ load_dotenv()
 
 ERA5_RAW_STEM = "./data/raw/26_era5_daily"
 OUT_ZARR = os.environ["POREALLAS_PARSED_FORECAST_RT_URI"]  # Parsed Running ERA5
-TARGET_REGRID_URI = "../data/raw/s51_hcm.nc"  # Any 1 degree ECMWF forecast data
+TARGET_REGRID_URI = "./data/raw/s51_hcm.nc"  # Any 1 degree ECMWF forecast data
 UID = str(uuid.uuid4())
 START_TIME = datetime.datetime.now(datetime.UTC).isoformat()
 
