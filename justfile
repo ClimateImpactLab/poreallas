@@ -3,6 +3,7 @@ validate: format lint test
 
 # Format project code
 format:
+    just --fmt
     uv run ruff format
 
 # Check project code for type and linting errors, auto-fix if possible
@@ -15,6 +16,7 @@ test:
     uv run pytest -v --color=yes
 
 # Project mortality for an S51 forecast
+[group("project")]
 project_forecast:
     uv run scripts/00-download_forecast.py
     uv run scripts/01-parse_forecast.py
@@ -22,6 +24,7 @@ project_forecast:
     uv run scripts/05-project_effects.py
 
 # Project mortality for ERA5 running total
+[group("project")]
 project_rt:
     uv run scripts/00-download_era5_running.py
     docker run -it --rm -v ".:/home/jovyan/poreallas" \
