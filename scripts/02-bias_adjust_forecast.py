@@ -18,7 +18,7 @@ OUT_ZARR = os.environ["POREALLAS_TAS_FORECAST_URI"]
 HISTREF_START_YEAR = 1981
 HISTREF_STOP_YEAR = 1997
 SIM_START_YEAR = 2007
-SIM_STOP_YEAR = 2027  # This is the final year of the time series! Not the initializing year of the forecast!
+# We're now dynamically setting SIM_STOP_YEAR based on the latest "time" entry in the parsed forecast data below.
 QDM_N_QUANTILES = 100
 FORECAST_LENGTH = 215  # ECMWF S51 is 215 days.
 UID = str(uuid.uuid4())
@@ -101,6 +101,10 @@ def adjust_months(
 
 gmfd = xr.open_zarr(GMFD_URI)
 forecast = xr.open_zarr(FORECAST_URI)
+
+SIM_STOP_YEAR = (
+    forecast["time"].max().dt.year.item()
+)  # This is the final year of the forecast time series! Not the initializing year of the forecast!
 
 # Outline the datasets we need for the adjustment, grabbing the windows in time needed.
 ref = gmfd.sel(time=slice(str(HISTREF_START_YEAR), str(HISTREF_STOP_YEAR)))

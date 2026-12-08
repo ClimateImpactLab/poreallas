@@ -19,18 +19,23 @@ The current configurations are:
 
 | Environment Variable | Description |
 | --- | --- |
+| `POREALLAS_FORECAST_INITIAL_MONTH` | Month the ECMWF S51 forecast is initialized in. e.g., `12`.
+| `POREALLAS_FORECAST_INITIAL_YEAR` | Year the ECMWF S51 forecast is initialized in. e.g., `2026`.
 | `POREALLAS_TAS_FORECAST_URI` | URI to the parsed and bias-adjusted ECMWF S51 ensemble air temperature Zarr Store. |
+| `POREALLAS_TAS_FORECAST_RT_URI` | URI to the parsed and bias-adjusted 2026 ERA5 Zarr Store used for the running total. |
 | `POREALLAS_ERA5_URI` | URI to the Zarr Store of parsed and bias-adjusted daily ERA5 dataset used for historical climate and impacts analysis. |
-| `POREALLAS_GAMMA_URI` | URI to the Zarr Store of "gamma" parameters used when calculating to calculate a mortality response function. |
-| `POREALLAS_REGIONS_URI` | URI to the Zarr Store of region and grid weights or "segment weights". |
-| `POREALLAS_SOCIOECONOMICS_URI` | URI to file with each region's GDP per capita (gdppc). |
+| `POREALLAS_GAMMA_URI` | URI to the Zarr Store of "gamma" parameters used to calculate a mortality response function. |
+| `POREALLAS_REGIONS_URI` | URI to the Zarr Store of region and grid weights or "segment weights" for regionalizing grids to polygons. |
+| `POREALLAS_SOCIOECONOMICS_URI` | URI to Zarr Store of each region's GDP per capita (gdppc) and population. |
 | `POREALLAS_EFFECTS_URI` | URI to write Zarr store of projected mortality effects. Will not write output if unset. |
+| `POREALLAS_EFFECTS_RT_URI` | URI to write Zarr store of projected mortality effects for the ERA5 running total. |
 | `POREALLAS_REGIONS_POLYGONS_URI` | URI to geoparquet file with polygons for each region. Used for mapping. |
 | `POREALLAS_PARSED_GMFD_URI` | URI to the Zarr Store of parsed GMFD air temperature data. |
 | `POREALLAS_PARSED_ERA5_URI` | URI to the Zarr Store of parsed daily ERA5 air temperature data. |
 | `POREALLAS_PARSED_FORECAST_URI` | URI to the Zarr Store of parsed ECMWF S51 ensemble air temperature. |
+| `POREALLAS_PARSED_FORECAST_RT_URI` | URI to the Zarr Store of parsed recent ERA5 used for the running total. |
 
-These are used to define the input/output paths when the prototype in `scripts/` for downloads, parsing/cleaning, bias adjustment, and projecting.
+These are used to define the input/output paths when running the steps in `scripts/` for downloads, parsing/cleaning, bias adjustment, and projecting.
 
 Each of these variables can point to data in cloud storage (`gs://this-is-an-example-gcs-bucket/with-data.zarr`) or local storage (`.data/raw/example.zarr`).
 

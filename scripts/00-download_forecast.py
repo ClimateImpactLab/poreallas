@@ -1,13 +1,23 @@
 # Download ECMWF S51 minimum and maximum daily temperatures for a forecast beginning in a TARGET_MONTH from 1981 through 2025.
 # The tasmin and tasmax data are written to separate files.
 
-import cdsapi
+import os
 
-TARGET_MONTH = 12
+import cdsapi
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TARGET_MONTH = int(os.environ["POREALLAS_FORECAST_INITIAL_MONTH"])
+STOP_YEAR = int(
+    os.environ["POREALLAS_FORECAST_INITIAL_YEAR"]
+)  # This is the year the forecast is *intialized* in.
 START_YEAR = 1981
-STOP_YEAR = 2026  # This is the year the forecast is intialized in.
 OUT_DIRECTORY = "./data/raw/s51_hist_tasmin_tasmax/"
 
+assert TARGET_MONTH <= 12 and TARGET_MONTH >= 1, (
+    "POREALLAS_FORECAST_INITIAL_MONTH is not 1 <= x <= 12"
+)
 
 dataset = "seasonal-original-single-levels"
 request = {
