@@ -14,7 +14,7 @@ from xsdba.adjustment import QuantileDeltaMapping
 load_dotenv()
 
 # Running Total Months
-PROJ_MONTH = 11
+PROJ_MONTH = 12
 RT_MONTHS = [(5 + i) % 12 + 1 for i in range((PROJ_MONTH - 6) % 12)]
 
 # When the running total begins.
