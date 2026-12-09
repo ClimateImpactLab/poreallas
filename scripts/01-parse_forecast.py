@@ -11,11 +11,22 @@ from dotenv import load_dotenv
 load_dotenv()
 
 OUT_ZARR = os.environ["POREALLAS_PARSED_FORECAST_URI"]
-RAW_FORECAST_FILE_PATTERN = "./data/raw/s51_hist_tasmin_tasmax/{var}-{year}-12.nc"
+TARGET_MONTH = int(os.environ["POREALLAS_FORECAST_INITIAL_MONTH"])
 START_YEAR = 1981
-STOP_YEAR = 2026  # This is the initializing year of the forecast.
+STOP_YEAR = int(
+    os.environ["POREALLAS_FORECAST_INITIAL_YEAR"]
+)  # This is the year the forecast is *intialized* in.
 UID = str(uuid.uuid4())
 START_TIME = datetime.datetime.now(datetime.UTC).isoformat()
+RAW_FORECAST_FILE_PATTERN = (
+    "./data/raw/s51_hist_tasmin_tasmax/{var}-{year}-"
+    + str(TARGET_MONTH).zfill(2)
+    + ".nc"
+)
+
+assert TARGET_MONTH <= 12 and TARGET_MONTH >= 1, (
+    "POREALLAS_FORECAST_INITIAL_MONTH is not 1 <= x <= 12"
+)
 
 print(
     f"""
