@@ -1,3 +1,22 @@
+# Parses and harmonizes the newer batch of ERA5 data downloaded from CDS.
+#
+# This data is used for the "running totals" portion of mortality projections.
+# This part script, in particular, has a difficult environment with dependencies that are usually difficult to install on a local environment.
+# I usually run this script in a container, for consistency and ease.
+#
+# First, I ensure my .env file is updated. If I am storing output in cloud storage I'll activate my Application Default Credentials (ADC) with the appropriate permissions.
+# Next, I can run a container with Docker. Assuming I'm at the root of the repository for example,:
+#
+# docker run -it --rm -v ".:/home/jovyan/poreallas" \
+#   -v "$HOME/.config/gcloud/application_default_credentials.json:/tmp/adc.json:ro" \
+#   -e "GOOGLE_APPLICATION_CREDENTIALS=/tmp/adc.json" \
+#   pangeo/pangeo-notebook:2026.06.04 bash -c "cd /home/jovyan/poreallas && python scripts/01-parse_era5_running_total.py"
+#
+# This runs a pangeo-notebook container interactively. We're mounting the CWD as $HOME/poreallas within the container.
+# Next, say because we're using Google Cloud credentials, we mount the default location of the ADC and set the GOOGLE_APPLICATION_CREDENTIALS to their path within the container.
+# Finally, we run the bash in our container, cd'ing into the poreallas directory and running this script with the container's Python
+# environment.
+
 import datetime
 import os
 import uuid
