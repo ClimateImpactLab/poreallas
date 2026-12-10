@@ -10,10 +10,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `just` command for running forecast projection, running-total projection. ([@brews](https://github.com/brews), [PR#86](https://github.com/ClimateImpactLab/poreallas/pull/86))
+- Add `operations/` notebook to save bucket data locally. ([@ezuetell](https://github.com/ezuetell), [PR#87](https://github.com/ClimateImpactLab/poreallas/pull/87))
+- New plots and functionality to validation notebook in `operations/`. ([@ezuetell](https://github.com/ezuetell), [PR#87](https://github.com/ClimateImpactLab/poreallas/pull/87))
+
 
 ### Changed
 
-- Forecast projections initial month and year now set with `POREALLAS_FORECAST_INITIAL_MONTH` and `POREALLAS_FORECAST_INITIAL_YEAR` environment variables. ([@brews](https://github.com/brews), [PR#86](https://github.com/ClimateImpactLab/poreallas/pull/86))
+- Forecast projections and `operations/` notebooks now use initial month and year set with `POREALLAS_FORECAST_INITIAL_MONTH` and `POREALLAS_FORECAST_INITIAL_YEAR` environment variables. ([@brews](https://github.com/brews), [@ezuetell](https://github.com/ezuetell), [PR#87](https://github.com/ClimateImpactLab/poreallas/pull/87), [PR#86](https://github.com/ClimateImpactLab/poreallas/pull/86))
 
 ## [0.10.0] - 2026-12-08
 
